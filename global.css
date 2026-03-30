@@ -2,3 +2,20 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
+
+@theme {
+    --color-background: #09090b;
+    --color-surface: #18181b;
+    --color-surfaceLight: #27272a;
+    --color-border: #3f3f46;
+
+    --color-primary: #F59E0B;
+    --color-primaryMuted: rgba(245, 158, 11, 0.15);
+
+    --color-textPrimary: #FAFAFA;
+    --color-textSecondary: #A1A1AA;
+
+    --color-statusDone: #4ADE80;
+    --color-statusInProgress: #FBBF24;
+    --color-statusTodo: #38BDF8;
+}
