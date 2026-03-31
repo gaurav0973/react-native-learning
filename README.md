@@ -1,50 +1,56 @@
-# Welcome to your Expo app 👋
+# Task UI App (Expo + React Native + NativeWind)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A beginner-friendly, modular React Native app built with Expo Router and NativeWind.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 1. Run The Project
 
 ```bash
-npm run reset-project
+bun install
+bunx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
-## Learn more
+## 2. Project Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```text
+first-project/
+├─ app/
+│  ├─ _layout.tsx
+│  └─ index.tsx
+├─ src/
+│  ├─ components/
+│  │  ├─ DateSelector.tsx
+│  │  ├─ FilterTabs.tsx
+│  │  ├─ Header.tsx
+│  │  ├─ TaskCard.tsx
+│  │  └─ index.ts
+│  ├─ data/
+│  │  ├─ tasks.ts
+│  │  └─ index.ts
+│  └─ theme/
+│     └─ colors.ts
+├─ assets/
+├─ global.css
+├─ tsconfig.json
+└─ package.json
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
-## Join the community
+## 3. Styling System: How It Works
 
-Join our community of developers creating universal apps.
+This project uses **NativeWind** (Tailwind-style classes for React Native).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Styling flow
+
+1. Design tokens are defined in `global.css` using `@theme` variables.
+2. You use those tokens in class names like `bg-surface`, `text-textPrimary`, `border-border`.
+3. Shared JS constants in `src/theme/colors.ts` are used when className is not enough (for icon color, inline styles, etc.).
+
+### Example
+
+- `className="bg-surface border border-border"` comes from color tokens in `global.css`.
+- `color={Colors.textSecondary}` in icons comes from `src/theme/colors.ts`.
+
+
+
+
